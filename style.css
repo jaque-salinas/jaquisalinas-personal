@@ -36,11 +36,11 @@ h2,h3{font-family:var(--serif);font-weight:600}
 .nav-menu .nav-cta:hover{background:var(--grad);color:#fff;border-color:transparent}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--ivory);font-size:1.1rem;padding:.3rem .7rem;cursor:pointer}
 
-/* ===== LANGUAGE SWITCH ===== */
-.lang-switch{display:inline-flex;gap:.3rem;margin-left:.4rem}
-.lang-switch button{background:transparent;border:1px solid rgba(217,199,160,.4);color:#f0e8d5;
+/* ===== LANGUAGE SWITCH (ES · EN · DE · PT · ZH) ===== */
+.lang-switch{display:inline-flex;gap:.3rem;margin-left:.4rem;flex-shrink:0}
+.lang-switch button{background:transparent;border:1px solid rgba(45,212,191,.5);color:#b8e8e2;
   font-family:var(--sans);font-size:.66rem;font-weight:700;letter-spacing:.08em;padding:.32rem .5rem;cursor:pointer;transition:.2s}
-.lang-switch button:hover{border-color:var(--turq);color:var(--turq)}
+.lang-switch button:hover{border-color:var(--turq);color:#fff}
 .lang-switch button.active{background:var(--grad);border-color:transparent;color:#fff}
 
 /* ===== HERO ===== */
@@ -199,7 +199,9 @@ html,body,a,button,.nav-toggle,.card,.galeria figure,.foto-run,.programa-list a{
 
 /* ===== RESPONSIVE ===== */
 @media (max-width:760px){
-  .nav-toggle{display:block}
+  .nav-toggle{display:block;order:3}
+  .lang-switch{order:2;margin-left:auto}
+  .lang-switch button{padding:.28rem .42rem;font-size:.62rem}
   .nav-menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(6,42,51,.98);
     flex-direction:column;align-items:flex-start;padding:1.1rem 1.4rem;gap:1rem;border-bottom:1px solid var(--line)}
   .nav-menu.open{display:flex}
