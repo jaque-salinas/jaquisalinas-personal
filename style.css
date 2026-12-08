@@ -164,6 +164,38 @@ h2,h3{font-family:var(--serif);font-weight:600}
 /* ===== ANIMACIÓN ===== */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
+/* Entrada escalonada y cálida dentro de las tarjetas y la galería */
+.cards .card:nth-child(2){transition-delay:.08s}
+.cards .card:nth-child(3){transition-delay:.16s}
+.cards .card:nth-child(4){transition-delay:.24s}
+.cards .card:nth-child(5){transition-delay:.32s}
+.galeria figure:nth-child(2){transition-delay:.12s}
+.programa-list li:nth-child(2){transition-delay:.06s}
+.programa-list li:nth-child(3){transition-delay:.12s}
+.programa-list li:nth-child(4){transition-delay:.18s}
+.programa-list li:nth-child(5){transition-delay:.24s}
+.programa-list li:nth-child(6){transition-delay:.30s}
+
+/* Flotación suave del retrato del hero (en la img, para no pelear con .reveal) */
+.hero-portrait img{animation:float-soft 7s ease-in-out infinite}
+@keyframes float-soft{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* Hover con elevación en galería y foto de running (las tarjetas ya lo tenían) */
+.galeria figure{transition:transform .35s ease,box-shadow .35s ease}
+.galeria figure:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(11,110,107,.22)}
+.foto-run{transition:transform .35s ease,box-shadow .35s ease}
+.foto-run:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(15,181,168,.28),0 0 60px rgba(11,110,107,.14)}
+
+/* ===== CURSOR PERSONALIZADO — J elegante (serif) en azul turquesa #0fb5a8 ===== */
+html,body,a,button,.nav-toggle,.card,.galeria figure,.foto-run,.programa-list a{
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext x='16' y='25' font-family='Georgia, Times, serif' font-size='27' font-weight='600' fill='%230fb5a8' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E") 16 16, auto}
+
+/* Movimiento reducido: sin flotación ni transiciones de entrada */
+@media (prefers-reduced-motion:reduce){
+  .hero-portrait img{animation:none}
+  .reveal{transition:none}
+  .marquee-track{animation:none}
+}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width:760px){

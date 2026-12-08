@@ -1,5 +1,6 @@
 // JAQUI SALINAS — menú móvil y animación al hacer scroll (solo español)
 (function () {
+  window.__jaquiRevealOK = true;
   var toggle = document.getElementById('navToggle');
   var menu = document.getElementById('navMenu');
   if (toggle && menu) {
